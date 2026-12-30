@@ -3,119 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0c">
+  <meta name="theme-color" content="#0e0d0c">
   <meta name="description" content="Меню AURA Lounge Bar">
   <title>AURA — Меню</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23090a0c'/><path d='M9 24 16 8l7 16M12 18h8' fill='none' stroke='%23a99b8d' stroke-width='2'/></svg>">
-
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
       color-scheme: dark;
-      --bg: #090a0c;
-      --card: #17191c;
-      --line: #24262a;
-      --text: #e4e0db;
-      --muted: #979089;
-      --accent: #a99b8d;
+      --bg: #0e0d0c; --card: #191715; --line: #2c2925;
+      --text: #f1ebe3; --muted: #a59c91; --gold: #d3b78c;
     }
-
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
     body {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 24px 18px 90px;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.35 Arial, Helvetica, sans-serif;
+      max-width: 600px; margin: 0 auto; padding: 0 18px 90px;
+      background: var(--bg); color: var(--text);
+      font: 17px/1.35 Arial, Helvetica, sans-serif;
     }
+    header { text-align: center; padding: 34px 0 22px; }
+    h1 { font: 400 42px/1.1 Georgia, serif; letter-spacing: 10px; margin-right: -10px; }
+    header p { margin-top: 8px; font-size: 11px; letter-spacing: 4px; color: var(--gold); }
 
-    /* Шапка */
-    header { text-align: center; padding: 22px 0 30px; }
-    h1 { font-size: 38px; font-weight: 300; letter-spacing: 12px; margin-right: -12px; }
-    header p { margin-top: 8px; font-size: 11px; letter-spacing: 3px; color: var(--muted); }
+    .item { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .item:last-child { border-bottom: 0; }
+    .name small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .price { text-align: right; white-space: nowrap; font-weight: 700; }
+    .price i { margin-right: 10px; font-style: normal; font-weight: 400; font-size: 13px; color: var(--muted); }
+    .price b { display: block; font-weight: 700; }
+    footer { margin-top: 32px; text-align: center; font-size: 12px; color: var(--muted); }
 
-    /* Кнопки разделов */
-    nav { display: grid; gap: 8px; }
+    /* Категории: видны все сразу, листать не нужно */
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
     nav a {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-height: 56px;
-      padding: 8px 18px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      color: var(--text);
-      font-size: 15px;
-      letter-spacing: 1px;
-      text-decoration: none;
+      flex: 1 0 auto; padding: 12px 14px; border: 1px solid var(--line); border-radius: 22px;
+      background: var(--card); color: var(--text); font-size: 15px; text-align: center; text-decoration: none;
     }
-    nav span { width: 28px; font-size: 22px; text-align: center; }
-
-    /* Разделы */
-    section { padding-top: 44px; }
-    h2 { font-size: 19px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; }
-    h3 {
-      margin: 26px 0 4px;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    /* Позиция: название, цена, под названием — объём */
-    .item {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 3px 16px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .price { white-space: nowrap; }
-    small { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
-
-    /* Алкоголь: под названием строки «порция» и «бутылка» */
-    .bar .name { grid-column: 1 / -1; }
-    .bar small { margin-bottom: 4px; }
-    .bar .price { text-align: right; }
-    .size { font-size: 15px; color: var(--muted); }
-    .ask { font-size: 13px; color: var(--muted); }
-
-    footer { margin-top: 44px; text-align: center; font-size: 12px; color: var(--muted); }
+    @media (min-width: 350px) and (max-width: 380px) { nav a { padding: 12px 9px; } }
 
     /* Кнопка «наверх»: по центру, чтобы не закрывать цены */
     .up {
-      position: fixed;
-      left: calc(50% - 24px);
-      bottom: 16px;
-      width: 48px;
-      height: 48px;
-      border: 1px solid var(--accent);
-      border-radius: 50%;
-      background: var(--card);
-      color: var(--text);
-      font-size: 22px;
-      line-height: 46px;
-      text-align: center;
-      text-decoration: none;
+      position: fixed; left: calc(50% - 24px); bottom: 16px; width: 48px; height: 48px;
+      border: 1px solid var(--gold); border-radius: 50%; background: var(--card); color: var(--gold);
+      font-size: 22px; line-height: 46px; text-align: center; text-decoration: none;
     }
+
+    section { margin-top: 18px; padding: 18px 16px 6px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+    section { scroll-margin-top: 14px; }
+    h2 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; font: 700 25px/1.2 Georgia, serif; color: var(--gold); }
+    h2 span { font: 13px Arial, Helvetica, sans-serif; color: var(--muted); }
   </style>
 </head>
 
 <!--
   КАК МЕНЯТЬ МЕНЮ
-  Простая позиция = одна строка:
-  <div class="item"><span class="name">Название</span><span class="price">500 ₽</span><small>0,5 л</small></div>
+  Одна позиция = одна строка. Скопируйте соседнюю и поменяйте название, описание, объём и цену:
+  <div class="item"><div class="name">Название<small>Описание</small></div><div class="price"><b><i>0,7 л</i>5 000 ₽</b></div></div>
+  Описания или объёма нет: уберите <small>...</small> или <i>...</i>. Убрать позицию: удалите всю строку.
 
-  Алкоголь = блок из нескольких строк. Когда известна цена порции, замените в нём
-  <span class="size">Порция</span><span class="price ask">уточняйте</span>
-  на
-  <span class="size">Порция 50 мл</span><span class="price">500 ₽</span>
-  Для вина вместо «Порция» написано «Бокал». Нет порций — удалите эту строку.
+  Добавить порцию или бокал: внутри "price" перед бутылкой вставьте ещё один <b>:
+  <b><i>50 мл</i>500 ₽</b><b><i>0,7 л</i>5 000 ₽</b>
+  Если объём бутылки указан у заголовка группы (<span>0,75 л</span>), допишите его и к цене бутылки.
 -->
 <body id="top">
 
@@ -125,200 +72,117 @@
   </header>
 
   <nav>
-    <a href="#smoke"><span>💨</span>ПАРОВОЙ КОКТЕЙЛЬ</a>
-    <a href="#tea"><span>🍵</span>ЧАЙ</a>
-    <a href="#spirits"><span>🥃</span>КРЕПКИЙ АЛКОГОЛЬ</a>
-    <a href="#wine"><span>🍷</span>ВИНО</a>
+    <a href="#smoke">Паровой коктейль</a>
+    <a href="#tea">Чай</a>
+    <a href="#whisky">Виски</a>
+    <a href="#cognac">Коньяк</a>
+    <a href="#vodka">Водка</a>
+    <a href="#rum">Ром</a>
+    <a href="#tequila">Текила</a>
+    <a href="#sparkling">Игристое</a>
+    <a href="#white">Белое вино</a>
+    <a href="#red">Красное вино</a>
   </nav>
 
   <section id="smoke">
     <h2>Паровой коктейль</h2>
-    <div class="item"><span class="name">Classic</span><span class="price">1 600 ₽</span></div>
-    <div class="item"><span class="name">Hard</span><span class="price">1 800 ₽</span></div>
-    <div class="item"><span class="name">Cigar</span><span class="price">2 000 ₽</span></div>
-    <div class="item"><span class="name">Фруктовая чаша</span><span class="price">800 ₽</span></div>
+    <div class="list">
+      <div class="item"><div class="name">Classic</div><div class="price"><b>1 600 ₽</b></div></div>
+      <div class="item"><div class="name">Hard</div><div class="price"><b>1 800 ₽</b></div></div>
+      <div class="item"><div class="name">Cigar</div><div class="price"><b>2 000 ₽</b></div></div>
+      <div class="item"><div class="name">Фруктовая чаша</div><div class="price"><b>800 ₽</b></div></div>
+    </div>
   </section>
 
   <section id="tea">
     <h2>Чай</h2>
-    <div class="item"><span class="name">Чай</span><span class="price">450 ₽</span><small>0,5 л</small></div>
-    <div class="item"><span class="name">Чай</span><span class="price">650 ₽</span><small>1 л</small></div>
-  </section>
-
-  <section id="spirits">
-    <h2>Крепкий алкоголь</h2>
-
-    <h3>Виски</h3>
-    <div class="item bar">
-      <span class="name">Ballantine's Finest</span><small>Шотландский купажированный</small>
-      <span class="size">Порция</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,7 л</span><span class="price">4 100 ₽</span>
-      <span class="size">Бутылка 1 л</span><span class="price">5 600 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Chivas Regal 12</span><small>Шотландский купажированный</small>
-      <span class="size">Порция</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">6 000 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Jack Daniel's</span>
-      <span class="size">Порция</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,7 л</span><span class="price">5 100 ₽</span>
-    </div>
-
-    <h3>Коньяк</h3>
-    <div class="item bar">
-      <span class="name">Camus VS</span><small>Франция</small>
-      <span class="size">Порция</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,7 л</span><span class="price">7 700 ₽</span>
-    </div>
-
-    <h3>Водка</h3>
-    <div class="item bar">
-      <span class="name">Арктика</span><small>Россия</small>
-      <span class="size">Порция</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,5 л</span><span class="price">1 550 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Онегин</span>
-      <span class="size">Порция</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,5 л</span><span class="price">2 100 ₽</span>
-      <span class="size">Бутылка 1 л</span><span class="price">3 500 ₽</span>
-    </div>
-
-    <h3>Ром</h3>
-    <div class="item bar">
-      <span class="name">Ron Calados White</span>
-      <span class="size">Порция</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,7 л</span><span class="price">2 800 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Ron Calados Dark</span>
-      <span class="size">Порция</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,7 л</span><span class="price">2 900 ₽</span>
-    </div>
-
-    <h3>Текила</h3>
-    <div class="item bar">
-      <span class="name">Jose Cuervo Especial Silver</span><small>Мексика</small>
-      <span class="size">Порция</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,7 л</span><span class="price">3 500 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Jose Cuervo Especial Reposado</span><small>Мексика</small>
-      <span class="size">Порция</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,7 л</span><span class="price">3 500 ₽</span>
+    <div class="list">
+      <div class="item"><div class="name">Чай</div><div class="price"><b><i>0,5 л</i>450 ₽</b></div></div>
+      <div class="item"><div class="name">Чай</div><div class="price"><b><i>1 л</i>650 ₽</b></div></div>
     </div>
   </section>
 
-  <section id="wine">
-    <h2>Вино</h2>
-
-    <h3>Игристые вина</h3>
-    <div class="item bar">
-      <span class="name">Bruni Prosecco</span><small>Белое брют • Италия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 600 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Cielo Bubbles</span><small>Белое брют • Италия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 600 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Bruni Asti</span><small>Белое сладкое • Италия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 600 ₽</span>
-    </div>
-
-    <h3>Белые вина</h3>
-    <div class="item bar">
-      <span class="name">Le Grand Noir Sauvignon Blanc</span><small>Белое сухое • Франция</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 600 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Le Grand Noir Chardonnay</span><small>Белое сухое • Франция</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 600 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Santi Sortesele Pinot Grigio</span><small>Белое сухое • Италия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">3 500 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Tini Trebbiano Romagna</span><small>Белое сухое • Италия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 100 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Pinot Grigio delle Venezie</span><small>Белое полусухое • Италия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 400 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Hans Baer Riesling</span><small>Белое полусухое • Германия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 600 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Misty Cliff Sauvignon Blanc</span><small>Белое полусухое • Новая Зеландия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 800 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Алазанская долина</span><small>Белое полусладкое • Грузия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">1 700 ₽</span>
-    </div>
-
-    <h3>Красные вина</h3>
-    <div class="item bar">
-      <span class="name">Le Grand Noir Malbec</span><small>Красное сухое • Франция</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 600 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Chianti</span><small>Красное сухое • Италия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 600 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Matsu El Picaro</span><small>Красное сухое • Испания</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">3 200 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Саперави</span><small>Красное сухое • Грузия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">1 700 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Le Grand Noir Cabernet Sauvignon</span><small>Красное полусухое • Франция</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 600 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Tini Montepulciano d'Abruzzo</span><small>Красное полусухое • Италия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 100 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Киндзмараули</span><small>Красное полусладкое • Грузия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">1 700 ₽</span>
-    </div>
-    <div class="item bar">
-      <span class="name">Алазанская долина</span><small>Красное полусладкое • Грузия</small>
-      <span class="size">Бокал</span><span class="price ask">уточняйте</span>
-      <span class="size">Бутылка 0,75 л</span><span class="price">2 600 ₽</span>
+  <section id="whisky">
+    <h2>Виски</h2>
+    <div class="list">
+      <div class="item"><div class="name">Ballantine's Finest<small>Шотландский купажированный</small></div><div class="price"><b><i>0,7 л</i>4 100 ₽</b><b><i>1 л</i>5 600 ₽</b></div></div>
+      <div class="item"><div class="name">Chivas Regal 12<small>Шотландский купажированный</small></div><div class="price"><b><i>0,75 л</i>6 000 ₽</b></div></div>
+      <div class="item"><div class="name">Jack Daniel's</div><div class="price"><b><i>0,7 л</i>5 100 ₽</b></div></div>
     </div>
   </section>
 
-  <footer>Цены указаны в рублях</footer>
+  <section id="cognac">
+    <h2>Коньяк</h2>
+    <div class="list">
+      <div class="item"><div class="name">Camus VS<small>Франция</small></div><div class="price"><b><i>0,7 л</i>7 700 ₽</b></div></div>
+    </div>
+  </section>
 
-  <a class="up" href="#top" aria-label="Наверх, к разделам">↑</a>
+  <section id="vodka">
+    <h2>Водка</h2>
+    <div class="list">
+      <div class="item"><div class="name">Арктика<small>Россия</small></div><div class="price"><b><i>0,5 л</i>1 550 ₽</b></div></div>
+      <div class="item"><div class="name">Онегин</div><div class="price"><b><i>0,5 л</i>2 100 ₽</b><b><i>1 л</i>3 500 ₽</b></div></div>
+    </div>
+  </section>
+
+  <section id="rum">
+    <h2>Ром<span>0,7 л</span></h2>
+    <div class="list">
+      <div class="item"><div class="name">Ron Calados White</div><div class="price"><b>2 800 ₽</b></div></div>
+      <div class="item"><div class="name">Ron Calados Dark</div><div class="price"><b>2 900 ₽</b></div></div>
+    </div>
+  </section>
+
+  <section id="tequila">
+    <h2>Текила<span>0,7 л</span></h2>
+    <div class="list">
+      <div class="item"><div class="name">Jose Cuervo Especial Silver<small>Мексика</small></div><div class="price"><b>3 500 ₽</b></div></div>
+      <div class="item"><div class="name">Jose Cuervo Especial Reposado<small>Мексика</small></div><div class="price"><b>3 500 ₽</b></div></div>
+    </div>
+  </section>
+
+  <section id="sparkling">
+    <h2>Игристые вина<span>0,75 л</span></h2>
+    <div class="list">
+      <div class="item"><div class="name">Bruni Prosecco<small>Брют • Италия</small></div><div class="price"><b>2 600 ₽</b></div></div>
+      <div class="item"><div class="name">Cielo Bubbles<small>Брют • Италия</small></div><div class="price"><b>2 600 ₽</b></div></div>
+      <div class="item"><div class="name">Bruni Asti<small>Сладкое • Италия</small></div><div class="price"><b>2 600 ₽</b></div></div>
+    </div>
+  </section>
+
+  <section id="white">
+    <h2>Белые вина<span>0,75 л</span></h2>
+    <div class="list">
+      <div class="item"><div class="name">Le Grand Noir Sauvignon Blanc<small>Сухое • Франция</small></div><div class="price"><b>2 600 ₽</b></div></div>
+      <div class="item"><div class="name">Le Grand Noir Chardonnay<small>Сухое • Франция</small></div><div class="price"><b>2 600 ₽</b></div></div>
+      <div class="item"><div class="name">Santi Sortesele Pinot Grigio<small>Сухое • Италия</small></div><div class="price"><b>3 500 ₽</b></div></div>
+      <div class="item"><div class="name">Tini Trebbiano Romagna<small>Сухое • Италия</small></div><div class="price"><b>2 100 ₽</b></div></div>
+      <div class="item"><div class="name">Pinot Grigio delle Venezie<small>Полусухое • Италия</small></div><div class="price"><b>2 400 ₽</b></div></div>
+      <div class="item"><div class="name">Hans Baer Riesling<small>Полусухое • Германия</small></div><div class="price"><b>2 600 ₽</b></div></div>
+      <div class="item"><div class="name">Misty Cliff Sauvignon Blanc<small>Полусухое • Новая Зеландия</small></div><div class="price"><b>2 800 ₽</b></div></div>
+      <div class="item"><div class="name">Алазанская долина<small>Полусладкое • Грузия</small></div><div class="price"><b>1 700 ₽</b></div></div>
+    </div>
+  </section>
+
+  <section id="red">
+    <h2>Красные вина<span>0,75 л</span></h2>
+    <div class="list">
+      <div class="item"><div class="name">Le Grand Noir Malbec<small>Сухое • Франция</small></div><div class="price"><b>2 600 ₽</b></div></div>
+      <div class="item"><div class="name">Chianti<small>Сухое • Италия</small></div><div class="price"><b>2 600 ₽</b></div></div>
+      <div class="item"><div class="name">Matsu El Picaro<small>Сухое • Испания</small></div><div class="price"><b>3 200 ₽</b></div></div>
+      <div class="item"><div class="name">Саперави<small>Сухое • Грузия</small></div><div class="price"><b>1 700 ₽</b></div></div>
+      <div class="item"><div class="name">Le Grand Noir Cabernet Sauvignon<small>Полусухое • Франция</small></div><div class="price"><b>2 600 ₽</b></div></div>
+      <div class="item"><div class="name">Tini Montepulciano d'Abruzzo<small>Полусухое • Италия</small></div><div class="price"><b>2 100 ₽</b></div></div>
+      <div class="item"><div class="name">Киндзмараули<small>Полусладкое • Грузия</small></div><div class="price"><b>1 700 ₽</b></div></div>
+      <div class="item"><div class="name">Алазанская долина<small>Полусладкое • Грузия</small></div><div class="price"><b>2 600 ₽</b></div></div>
+    </div>
+  </section>
+
+
+  <footer>Алкоголь указан бутылками. Цены порций и бокалов уточняйте у персонала.</footer>
+
+  <a class="up" href="#top" aria-label="Наверх, к категориям">↑</a>
 
 </body>
 </html>
