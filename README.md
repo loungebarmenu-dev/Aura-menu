@@ -1,2 +1,2 @@
 # Aura-menu
-AURA Lounge bar menu
+AURA Lounge bar menu.
